@@ -1,6 +1,6 @@
 # sustech-in
 
-The independently versioned SUSTech institution pack for in-stitution. Project version: **1.1.0**. Requires in-stitution **0.11.2+**, adapter API 2 and Chrome 135+ with Allow User Scripts enabled.
+The independently versioned SUSTech institution pack for in-stitution. Project version: **1.2.0**. Requires in-stitution **0.12.0+**, adapter API 2 and Chrome 135+ with Allow User Scripts enabled.
 
 ## Attribution and starting point
 
@@ -10,7 +10,7 @@ Before building another institution's pack, look for its equivalent maintained S
 
 ## Install and configure
 
-Download the core extension from [in-stitution releases](https://github.com/dumixthestpd/in-stitution/releases) and this pack from [sustech-in releases](https://github.com/dumixthestpd/sustech-in/releases). Install the core separately. Drop `sustech-in-1.1.0.instpack` into **Institution packs**, review its login and return sites, and enable Allow User Scripts when requested. The stable pack/profile ID is `sustech`; the separately released project is named `sustech-in`.
+Download the core extension from [in-stitution releases](https://github.com/dumixthestpd/in-stitution/releases) and this pack from [sustech-in releases](https://github.com/dumixthestpd/sustech-in/releases). Install the core separately. Drop `sustech-in-1.2.0.instpack` into **Institution packs**, review its login and return sites, and enable Allow User Scripts when requested. The stable pack/profile ID is `sustech`; the separately released project is named `sustech-in`.
 
 Its setup screen accepts optional university account fields, local username:password/JSON file import, automatic submission and attribute-release choices. Both automatic choices default off. Private settings stay in this browser without extension-level encryption; export excludes them. Browser/password-manager login remains available with account fields empty.
 
@@ -36,7 +36,7 @@ npm --prefix extension/institutions/sustech test
 npm --prefix extension/institutions/sustech run package
 ```
 
-When extracted into its own repository, set `INSTITUTION_FRAMEWORK` to an in-stitution source checkout, then run `npm test` and `npm run package`. The framework is a build/test SDK only. The output is `dist/sustech-in-1.1.0.instpack`.
+When extracted into its own repository, set `INSTITUTION_FRAMEWORK` to an in-stitution source checkout, then run `npm test` and `npm run package`. The framework is a build/test SDK only. The output is `dist/sustech-in-1.2.0.instpack`.
 
 `pack/` contains the current executable adapter, public login policy and setup UI. `index.js`, `sustech.institution.json` and `library.test.cjs` preserve the earlier trusted bundled engine and migration contract for reference/regression testing; the core release does not load or distribute them. The old settings-only JSON requires that earlier engine and is not the current installation artifact.
 

@@ -1,6 +1,6 @@
-# sustech-in 1.1.0
+# sustech-in 1.2.0
 
-Independent SUSTech CAS/Shibboleth institution pack for in-stitution 0.11.2+.
+Independent SUSTech CAS/Shibboleth institution pack for in-stitution 0.12.0+.
 Install the core separately, then drag this archive into Institution packs.
 Configure optional account details and automatic submission/attribute release in
 its own setup screen. Both automatic choices start off. A chosen local file is

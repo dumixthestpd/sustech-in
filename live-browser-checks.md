@@ -1,5 +1,31 @@
 # SUSTech live browser checks
 
+## 2026-12-12 follow-up: automatic sign-in and publisher PDFs
+
+The installed pack's own setup had `autoSubmit: false` and `autoConsent: false`; compatibility mode was off. This caused the earlier account-filled and information-release pauses. Both automatic choices were enabled through the pack's normal browser setup screen, preserving its saved account without reading/exporting account values.
+
+A fresh coordinator journey then passed university sign-in and attribute release and returned to the matching Nature article without manually submitting those university controls. InstSci captured DOI `10.1038/nature14539` from that authenticated publisher browser: a nine-page, 2,964,524-byte PDF containing the expected DOI, with 65,178 extracted characters and successful text readback. This verifies the automatic-mode round trip and publisher capture in the existing profile. Existing CAS/IdP cookies were retained; it does not isolate a fresh background password POST from session reuse or establish an off-campus network condition.
+
+The installed pack was then upgraded through its normal manager from 1.1.0 to 1.2.0, preserving its account and settings and granting the declared IOP return origin. A fresh IOP journey completed automatically through CAS/IdP and returned to DOI `10.1088/1361-665X/ac4120`. InstSci retrieved its 13-page, 16,637,906-byte publisher PDF containing the expected DOI and exposed 48,352 extracted characters. The older pending IOP observations below predate this upgrade and successful test.
+
+Changing the two settings consecutively also exposed a shared setup-editor revision bug. The worker now returns its persisted configuration revision after each save, and the UI uses that acknowledgement for its next save. Two consecutive saves succeeded in the real browser after the fix, with both automatic choices still enabled. A regression test covers storage property reordering while retaining rejection of genuinely stale editors. The earlier pending-login observations below describe the state before this correction.
+
+## 2026-12-12: real-profile coordinator test
+
+The user's existing Chrome 158.0.8127.108 profile was running core 0.11.2 from its earlier unpacked setup folder and had sustech-in 1.1.0 installed. The old runtime files were backed up locally and replaced with core 0.13.0 in place; Chrome confirmed the same extension ID, enabled state and no runtime errors. Chrome storage and credentials were not exported, and device proxy settings were unchanged. The pack's Allow User Scripts capability remained available.
+
+The real Nature article DOI `10.1038/nature14539` followed the direct publisher route to SUSTech CAS. The pack filled its saved account but had automatic submission disabled. One native click on the account form's Sign in control submitted it; the page remained at CAS without a confirmed publisher return. No additional password submission was attempted. The earlier click on the separate language form changed locale only. The test therefore establishes routing and browser-resident account filling, **not successful authentication or Nature entitlement**. User completion of the active CAS page was requested.
+
+The real IOP article DOI `10.1088/1361-665X/ac4120` loaded with matching citation metadata and no browser challenge. InstSci's OA path did not retrieve its full text; the coordinator then opened its institutional path and returned `waiting_for_login` at SUSTech CAS. No PDF or access claim was made. This profile still has pack 1.1.0; its approved return sites predate IOP support, so pack 1.2.0 must be installed before a complete IOP return test. The active pack was not replaced during the pending Nature login.
+
+Separately, the shared coordinator retrieved Nature Communications DOI `10.1038/s41467-019-09707-8` through legal OA discovery. Its 13-page PDF was 2,597,742 bytes, contained the expected DOI and yielded 63,135 characters through InstSci; a read near the end of the saved text also succeeded. This is OA retrieval evidence and does not establish institutional access. Local screenshots of the CAS diagnostic hid account inputs and QR images; no account, password, cookie or assertion was logged.
+
+## 2026-11-20: IOPscience entry, pack 1.2.0
+
+In an isolated Chrome 158 profile without imported accounts or publisher/university sessions, the published IOP WAYFless entry with SUSTech's public EntityID reached `https://cas.sustech.edu.cn/cas/login` (Shibboleth IdP service). Both the IOP home target and an article target reached the login form without publisher-menu clicks. No credentials were read or entered, and device proxy settings were unchanged.
+
+The pack now approves `https://iopscience.iop.org` for its research return. Core tests separately verify broker handling and an article round trip using a fictional institution. These checks do not establish successful SUSTech authentication, a live article return, subscription entitlement or off-campus availability. A fresh full account check remains required.
+
 ## Independent pack 1.1.0 verification boundary
 
 The background-CAS port has fake-account contract tests for current form tokens, one-attempt submission, service/action checks, empty page credential inputs and manual compatibility. Shared Chromium tests separately establish background HTTP redirect/cookie mechanics against a loopback HTTPS server. Port 9222 was unavailable for this change; no fresh live off-campus login was performed. The live results below concern the earlier bundled engine and do not certify the independent pack's new submission path.

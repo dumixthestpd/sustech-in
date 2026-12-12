@@ -16,6 +16,7 @@ test('sustech-in prepares independently without registering a university in core
   assert.equal(core.libraries().some(item => item.id === 'sustech'), false);
   assert.equal(pack.institution.library, 'executable-pack');
   assert.equal(pack.adapter.returnOrigins.includes('https://pubs.rsc.org'), true);
+  assert.equal(pack.adapter.returnOrigins.includes('https://iopscience.iop.org'), true);
   assert.equal(pack.institution.cas, null);
 });
 

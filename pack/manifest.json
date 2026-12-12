@@ -2,7 +2,7 @@
   "format": "in-stitution/institution-pack",
   "formatVersion": 2,
   "id": "sustech",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "maintainer": "sustech-in contributors",
   "description": "SUSTech CAS and Shibboleth login, informed by sustech_survival. Independently versioned institution pack.",
   "institution": {
@@ -64,7 +64,8 @@
       "https://pubs.rsc.org",
       "https://www.cnki.net",
       "https://www.tandfonline.com",
-      "https://www.jstor.org"
+      "https://www.jstor.org",
+      "https://iopscience.iop.org"
     ]
   }
 }

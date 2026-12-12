@@ -1,5 +1,10 @@
 # sustech-in changelog
 
+## 1.2.0
+
+- Add IOPscience as an approved research return site. Require in-stitution 0.12.0 for its shared direct-entry route and broker classification; retain the existing CAS/Shibboleth implementation and background submission preference.
+- Verify fresh home and article entry links reach SUSTech CAS without publisher-menu interaction. Follow up in the existing browser profile with automatic CAS/attribute-release continuation and matching Nature/IOP publisher PDF retrieval. Preserve the distinction between session reuse and a clean-session off-campus password exchange in the live report.
+
 ## 1.1.0
 
 - Prepare the independent public preview with core/pack download links and portable attribution links. Keep institution sources and historical live evidence in this project.
